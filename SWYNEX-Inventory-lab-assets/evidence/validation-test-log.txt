@@ -1,0 +1,37 @@
+========================================================================
+SWYNEX SECURITY ANALYST INTERNSHIP - TASK 01 VALIDATION TEST LOG
+Intern / Author : Akshat Jain
+Executed (UTC): 2026-12-12 07:10:51 UTC
+Data Classification: Synthetic practice inputs only (no real PII/assets)
+========================================================================
+
+--- [T01] Normal input (practice-data.csv, 24 records) ---
+Command   : python3 scripts/build_asset_register.py --input input/practice-data.csv --owners input/synthetic-asset-owners.csv --output output/asset-register.csv
+Exit Code : 0
+Status    : PASS
+Output    :
+SUCCESS: Generated asset register at output/asset-register.csv with 3 supplied fictional assets: ['LAB-01', 'LAB-02', 'LAB-03']
+
+--- [T02] Missing or empty input (tests/test-empty-input.csv, 0 data rows) ---
+Command   : python3 scripts/build_asset_register.py --input tests/test-empty-input.csv --owners input/synthetic-asset-owners.csv --output evidence/tmp-t02-output.csv
+Exit Code : 1
+Status    : PASS
+Output    :
+ERROR: Input CSV contains 0 data records (empty input).
+
+--- [T03] Constraint violation (tests/test-constraint-violation.csv: unsupplied asset PROD-01 & invalid severity 'critical') ---
+Command   : python3 scripts/build_asset_register.py --input tests/test-constraint-violation.csv --owners input/synthetic-asset-owners.csv --output evidence/tmp-t03-output.csv
+Exit Code : 1
+Status    : PASS
+Output    :
+ERROR: Validation failed:
+  - Row 2: Constraint violation — asset 'PROD-01' is not in supplied fictional assets ['LAB-01', 'LAB-02', 'LAB-03'].
+  - Row 3: Constraint violation — severity 'critical' not in ['high', 'low', 'medium'].
+
+--- [T04] Missing field without silent replacement (tests/test-missing-field.csv: blank severity) ---
+Command   : python3 scripts/build_asset_register.py --input tests/test-missing-field.csv --owners input/synthetic-asset-owners.csv --output evidence/tmp-t04-output.csv
+Exit Code : 1
+Status    : PASS
+Output    :
+ERROR: Validation failed:
+  - Row 2: Missing/empty value in required field 'severity' (missing values are never silently replaced).

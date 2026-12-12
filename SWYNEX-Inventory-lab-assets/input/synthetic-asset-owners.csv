@@ -1,0 +1,4 @@
+asset,owner_id,owner_role,owner_team,data_label,notes
+LAB-01,SYNTH-OWN-01,Synthetic Lab Consultation Lead,Synthetic Security Lab Team A,synthetic,Fictional owner assigned for practice lab audit (not in practice-data.csv)
+LAB-02,SYNTH-OWN-02,Synthetic Lab Operations Lead,Synthetic Security Lab Team B,synthetic,Fictional owner assigned for practice lab audit (not in practice-data.csv)
+LAB-03,SYNTH-OWN-03,Synthetic Lab Maintenance Lead,Synthetic Security Lab Team C,synthetic,Fictional owner assigned for practice lab audit (not in practice-data.csv)
