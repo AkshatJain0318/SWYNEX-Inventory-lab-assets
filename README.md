@@ -1,0 +1,1 @@
+# SWYNEX-Inventory-lab-assets
